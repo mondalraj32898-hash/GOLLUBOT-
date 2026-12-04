@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050008">
+<title>SUMAN BOT | HORROR PHONK</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;700&display=swap');
+
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050008;color:white;
+ font-family:Rajdhani,sans-serif;overflow-x:hidden;
+}
+#matrix{
+ position:fixed;inset:0;width:100%;height:100%;
+ pointer-events:none;opacity:.2;z-index:0;
+}
+.intro{
+ position:fixed;inset:0;z-index:10;
+ background:#030006;
+ display:flex;align-items:center;justify-content:center;
+}
+.intro-card{
+ position:relative;width:min(100vw,439px);
+ line-height:0;
+}
+.hacker-screen{
+ display:block;width:100%;height:auto;
+}
+.overlay-btn{
+ position:absolute;border:0;background:transparent;
+ padding:0;margin:0;box-shadow:none;border-radius:0;
+ cursor:pointer;
+}
+#enterBtn{
+ left:24%;top:71.5%;width:53%;height:15%;
+}
+#musicBtn{
+ left:77%;top:2.5%;width:20%;height:11%;
+}
+#app{
+ display:none;position:relative;z-index:2;
+ width:min(900px,92%);margin:auto;padding:22px 0 45px;
+}
+.top{
+ display:flex;justify-content:space-between;gap:10px;
+ font:10px Orbitron;letter-spacing:1px;
+}
+.online{color:#00ff91;text-shadow:0 0 10px #00ff91}
+header{text-align:center;padding:25px 0}
+.skull{
+ font-size:75px;
+ filter:drop-shadow(0 0 15px #a100ff);
+ animation:pulse 2s infinite alternate;
+}
+@keyframes pulse{
+ to{transform:scale(1.06);filter:drop-shadow(0 0 30px #ff1744)}
+}
+h1{
+ margin:10px 0;font:900 clamp(32px,8vw,58px) Orbitron;
+ text-shadow:0 0 12px #a100ff,0 0 25px #ff1744;
+}
+h1 span{color:#ff1744}
+.tag{font:12px Orbitron;letter-spacing:4px;color:#c9a6ff}
+.panel{
+ margin:18px 0;padding:22px;border-radius:16px;
+ background:linear-gradient(145deg,#100817ee,#08040dee);
+ border:1px solid #a100ff;
+ box-shadow:0 0 20px #a100ff35,inset 0 0 20px #ff174410;
+}
+h2{font:700 15px Orbitron;color:#00ff91;letter-spacing:2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{
+ text-align:center;background:#ffffff09;
+ border:1px solid #ffffff18;border-radius:10px;padding:14px 5px;
+}
+.stat b{
+ display:block;color:#00ff91;font:700 21px Orbitron;
+ text-shadow:0 0 10px #00ff91;
+}
+.stat small{color:#c9b8d3}
+label{display:block;margin:14px 0 7px}
+input{
+ width:100%;padding:15px;background:#050208;color:white;
+ border:1px solid #a100ff;border-radius:9px;
+ font-size:17px;outline:none;
+}
+input:focus{border-color:#00ff91;box-shadow:0 0 15px #00ff9155}
+.action{
+ width:100%;padding:15px;margin-top:14px;
+ border:1px solid #ff1744;border-radius:10px;
+ color:white;font:700 13px Orbitron;letter-spacing:1px;
+ background:linear-gradient(100deg,#6500ff,#ff1744);
+ box-shadow:0 0 16px #a100ff66;cursor:pointer;
+}
+.action:disabled{opacity:.5}
+.codebox{
+ display:none;text-align:center;margin-top:20px;padding:20px;
+ border:1px solid #00ff91;border-radius:12px;
+ background:#00ff910c;box-shadow:0 0 25px #00ff9144;
+}
+.code{
+ font:900 clamp(24px,7vw,36px) Orbitron;
+ color:#00ff91;letter-spacing:4px;margin:15px 0;
+ overflow-wrap:anywhere;
+}
+.info{text-align:center;color:#c4b5d0;line-height:1.8}
+.message{text-align:center;min-height:25px;margin-top:12px}
+a{color:#00ff91;text-decoration:none}
+.footer{text-align:center;color:#887a91;font-size:12px;letter-spacing:2px;margin-top:30px}
+.music-control{
+ position:fixed;right:14px;bottom:14px;z-index:5;
+ padding:12px 16px;border:1px solid #a100ff;
+ border-radius:30px;background:#10051c;color:white;
+ font:11px Orbitron;cursor:pointer;
+}
+@media(max-width:560px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .panel{padding:17px}
+ .top{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important}
+}
+</style>
+</head>
+
+<body>
+<canvas id="matrix"></canvas>
+
+<!-- ANIMATED HORROR INTRO -->
+<section class="intro" id="intro">
+ <div class="intro-card">
+  <img src="./hacker.gif" class="hacker-screen" alt="SUMAN BOT Horror Hacker">
+  <button id="enterBtn" class="overlay-btn"
+   aria-label="Enter System" title="Enter System"></button>
+  <button id="introMusicBtn" class="overlay-btn"
+   aria-label="Toggle music" title="Music On or Off"></button>
+ </div>
+</section>
+
+<audio id="music" loop preload="none"></audio>
+<button id="musicControl" class="music-control" style="display:none">
+ ♫ MUSIC OFF
+</button>
+
+<!-- MAIN WEBSITE -->
+<main id="app">
+ <div class="top">
+  <span>☠ SUMAN CYBER SYSTEM</span>
+  <span class="online" id="serverStatus">CONNECTING...</span>
+ </div>
+
+ <header>
+  <div class="skull">💀</div>
+  <h1>SUMAN <span>BOT</span></h1>
+  <div class="tag">HORROR PHONK TERMINAL</div>
+ </header>
+
+ <section class="panel">
+  <h2>◈ SYSTEM STATISTICS</h2>
+  <div class="stats">
+   <div class="stat"><b id="totalUsers">--</b><small>Total Users</small></div>
+   <div class="stat"><b id="activeSessions">--</b><small>Active Sessions</small></div>
+   <div class="stat"><b id="dailyNew">--</b><small>Today's Users</small></div>
+   <div class="stat"><b id="totalPaired">--</b><small>Total Paired</small></div>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>◈ WHATSAPP PAIRING TERMINAL</h2>
+  <p class="info">Enter your own WhatsApp number with country code.</p>
+
+  <form id="pairForm">
+   <label for="number">WHATSAPP NUMBER</label>
+   <input id="number" type="tel" inputmode="numeric"
+    placeholder="Example: 919876543210" maxlength="15" required>
+   <button class="action" id="pairButton" type="submit">
+    ⚡ GENERATE PAIRING CODE
+   </button>
+  </form>
+
+  <div class="codebox" id="codeBox">
+   <div>YOUR PAIRING CODE</div>
+   <div class="code" id="pairCode">--------</div>
+   <div id="countdown">Expires in 03:00</div>
+   <button class="action" id="copyButton" type="button">COPY CODE</button>
+  </div>
+  <div class="message" id="message" role="status"></div>
+ </section>
+
+ <section class="panel info">
+  <h2>◈ SYSTEM OWNER</h2>
+  <p>OWNER: <b style="color:#ff1744" id="ownerName">SUMAN</b></p>
+  <p><a id="channelLink" href="#" target="_blank" rel="noopener">
+   JOIN WHATSAPP CHANNEL ↗
+  </a></p>
+ </section>
+
+ <div class="footer">POWERED BY SUMAN • HORROR MODE</div>
+</main>
+
+<script>
+const CONFIG = {
+ brandName: "SUMAN BOT",
+ bannerImageUrl: "https://i.postimg.cc/c43HmKzL/c6eacaadc85d23c3895010af7564fe42.jpg",
+ ownerNumber: "919242037146",
+ ownerName: "SUMAN",
+ channelLink: "https://whatsapp.com/channel/0029Vb8s0RrAYlUHzebZuf20",
+ backendUrl: "https://md-production-b1458bbf.up.railway.app",
+
+ // নিজের অনুমতিপ্রাপ্ত MP3 ফাইলের সরাসরি URL বসাও
+ musicUrl: ""
+};
+
+const API = CONFIG.backendUrl.replace(/\/+$/,"");
+const $ = id => document.getElementById(id);
+
+$("ownerName").textContent = CONFIG.ownerName;
+$("channelLink").href = CONFIG.channelLink;
+
+const audio = $("music");
+audio.src = CONFIG.musicUrl;
+
+async function toggleMusic(){
+ if(!CONFIG.musicUrl){
+  alert("First add your MP3 audio URL in CONFIG.musicUrl.");
+  return;
+ }
+ if(audio.paused){
+  try{
+   await audio.play();
+   $("musicControl").textContent="♫ MUSIC ON";
+  }catch{
+   $("musicControl").textContent="♫ MUSIC OFF";
+  }
+ }else{
+  audio.pause();
+  $("musicControl").textContent="♫ MUSIC OFF";
+ }
+}
+
+$("introMusicBtn").addEventListener("click",toggleMusic);
+$("musicControl").addEventListener("click",toggleMusic);
+
+$("enterBtn").addEventListener("click",()=>{
+ $("intro").style.display="none";
+ $("app").style.display="block";
+ $("musicControl").style.display="block";
+ checkServer();
+ loadStats();
+});
+
+function msg(text,color="#ffb8d0"){
+ $("message").textContent=text;
+ $("message").style.color=color;
+}
+
+async function checkServer(){
+ try{
+  const r=await fetch(`${API}/api/health`);
+  const d=await r.json();
+  if(!r.ok || d.status!=="ok") throw Error();
+  $("serverStatus").textContent="● SYSTEM ONLINE";
+  $("serverStatus").style.color="#00ff91";
+ }catch{
+  $("serverStatus").textContent="● SERVER OFFLINE";
+  $("serverStatus").style.color="#ff1744";
+ }
+}
+
+async function loadStats(){
+ try{
+  const r=await fetch(`${API}/api/stats`);
+  const d=await r.json();
+  if(!r.ok || !d.ok) throw Error();
+  $("totalUsers").textContent=d.totalUsers ?? "--";
+  $("activeSessions").textContent=d.activeSessions ?? "--";
+  $("dailyNew").textContent=d.dailyNew ?? "--";
+  $("totalPaired").textContent=d.totalPaired ?? "--";
+ }catch{}
+}
+
+let timer=null;
+let seconds=180;
+
+function startTimer(){
+ clearInterval(timer);
+ seconds=180;
+ const update=()=>{
+  $("countdown").textContent=
+   `Expires in ${String(Math.floor(seconds/60)).padStart(2,"0")}:${String(seconds%60).padStart(2,"0")}`;
+ };
+ update();
+ timer=setInterval(()=>{
+  seconds--;
+  update();
+  if(seconds<=0){
+   clearInterval(timer);
+   $("countdown").textContent="Code expired. Generate a new code.";
+  }
+ },1000);
+}
+
+$("pairForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ const number=$("number").value.replace(/\D/g,"");
+ if(number.length<10 || number.length>15){
+  msg("Enter a valid number with country code.","#ff1744");
+  return;
+ }
+
+ $("pairButton").disabled=true;
+ $("pairButton").textContent="CONNECTING...";
+ $("codeBox").style.display="none";
+ msg("Connecting to pairing server...");
+
+ try{
+  const r=await fetch(`${API}/api/pair`,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    number,
+    brand:{
+     name:CONFIG.brandName,
+     banner:CONFIG.bannerImageUrl,
+     owner:CONFIG.ownerNumber,
+     ownerName:CONFIG.ownerName,
+     channel:CONFIG.channelLink
+    }
+   })
+  });
+
+  const d=await r.json();
+  if(!r.ok) throw Error(d.message || d.error || "Pairing failed");
+
+  const code=d.pairingCode || d.pairCode || d.code || d.pairing_code;
+  if(!code) throw Error(d.message || "No pairing code returned");
+
+  $("pairCode").textContent=code;
+  $("codeBox").style.display="block";
+  msg("Pairing code generated successfully.","#00ff91");
+  startTimer();
+  loadStats();
+
+ }catch(err){
+  msg(err.message || "Connection failed.","#ff1744");
+ }finally{
+  $("pairButton").disabled=false;
+  $("pairButton").textContent="⚡ GENERATE PAIRING CODE";
+ }
+});
+
+$("copyButton").addEventListener("click",async()=>{
+ try{
+  await navigator.clipboard.writeText($("pairCode").textContent);
+  msg("Pairing code copied!","#00ff91");
+ }catch{
+  msg("Copy failed. Copy the code manually.","#ff1744");
+ }
+});
+
+// Matrix animation
+const canvas=$("matrix");
+const ctx=canvas.getContext("2d");
+const chars="01SUMANBOT☠";
+let drops=[],font=15;
+
+function resize(){
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+ drops=Array(Math.ceil(canvas.width/font)).fill(1);
+}
+function draw(){
+ ctx.fillStyle="rgba(5,0,8,.12)";
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.font=font+"px monospace";
+ for(let i=0;i<drops.length;i++){
+  const ch=chars[Math.floor(Math.random()*chars.length)];
+  const hue=[120,285,350][Math.floor(Math.random()*3)];
+  ctx.fillStyle=`hsl(${hue},100%,60%)`;
+  ctx.fillText(ch,i*font,drops[i]*font);
+  if(drops[i]*font>canvas.height && Math.random()>.975)drops[i]=0;
+  drops[i]++;
+ }
+ requestAnimationFrame(draw);
+}
+addEventListener("resize",resize);
+resize();
+draw();
+
+setInterval(()=>{
+ if($("app").style.display==="block"){
+  checkServer();
+  loadStats();
+ }
+},30000);
+</script>
+</body>
+</html>
