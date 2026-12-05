@@ -4,128 +4,179 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050008">
-<title>SUMAN BOT - HORROR PHONK</title>
+<meta name="theme-color" content="#020805">
+<title>DARK AVI - CYBER PAIRING</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;700&display=swap');
 
 :root{
- --red:#ff1744;
- --purple:#a100ff;
- --green:#00ff91;
- --blue:#00c8ff;
+ --green:#00ff88;
+ --lime:#a4ff00;
+ --dark:#020805;
+ --card:#07140d;
+ --border:#124d30;
 }
 *{box-sizing:border-box}
 body{
- margin:0;background:#050008;color:white;
- font-family:Rajdhani,sans-serif;overflow-x:hidden;
+ margin:0;
+ background:var(--dark);
+ color:white;
+ font-family:Rajdhani,sans-serif;
+ overflow-x:hidden;
 }
-#matrix{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.23;pointer-events:none}
+#matrix{
+ position:fixed;inset:0;width:100%;height:100%;
+ z-index:0;opacity:.24;pointer-events:none;
+}
 body:after{
- content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
- background:repeating-linear-gradient(transparent 0 3px,#fff08 4px);
+ content:"";position:fixed;inset:0;
+ pointer-events:none;z-index:1;
+ background:repeating-linear-gradient(
+ transparent 0 4px,#00ff8808 5px
+ );
 }
 main,.intro{position:relative;z-index:2}
+
 .intro{
- position:fixed;inset:0;display:flex;align-items:center;
- justify-content:center;text-align:center;padding:20px;
- background:radial-gradient(circle,#27003d,#050008 70%);
+ position:fixed;inset:0;
+ display:flex;align-items:center;
+ justify-content:center;text-align:center;
+ padding:20px;
+ background:radial-gradient(circle,#07351e,#020805 75%);
 }
 .intro-inner{max-width:500px}
 
-/* LIVE SKULL ANIMATION */
 .skull{
- font-size:clamp(90px,22vw,160px);
+ font-size:clamp(90px,22vw,150px);
  display:inline-block;
- filter:drop-shadow(0 0 20px var(--purple)) drop-shadow(0 0 35px var(--red));
- animation:skullLive 2.4s ease-in-out infinite;
- transform-origin:center;
+ filter:drop-shadow(0 0 20px var(--green));
+ animation:live 2.5s ease-in-out infinite;
 }
-
-@keyframes skullLive{
- 0%,100%{
-  transform:translateY(0) rotate(-4deg) scale(1);
-  filter:drop-shadow(0 0 15px var(--purple)) drop-shadow(0 0 25px var(--red));
- }
- 25%{
-  transform:translateY(-12px) rotate(3deg) scale(1.04);
- }
- 50%{
-  transform:translateY(-20px) rotate(0deg) scale(1.09);
-  filter:drop-shadow(0 0 35px var(--red)) drop-shadow(0 0 65px var(--purple));
- }
- 75%{
-  transform:translateY(-10px) rotate(-3deg) scale(1.04);
- }
+@keyframes live{
+ 0%,100%{transform:translateY(0) scale(1)}
+ 50%{transform:translateY(-15px) scale(1.08)}
 }
 
 .brand{
- font-family:Orbitron,sans-serif;font-size:clamp(32px,9vw,58px);
- font-weight:900;letter-spacing:3px;
- text-shadow:0 0 10px var(--purple),0 0 25px var(--red);
+ font-family:Orbitron,sans-serif;
+ font-size:clamp(32px,9vw,58px);
+ font-weight:900;
+ letter-spacing:3px;
+ text-shadow:0 0 12px var(--green),0 0 30px #00ff8877;
 }
-.brand span{color:var(--red)}
-.sub{color:#ff426b;letter-spacing:5px;font-family:Orbitron;font-size:12px}
+.brand span{color:var(--green)}
+.sub{
+ color:var(--green);letter-spacing:5px;
+ font-family:Orbitron;font-size:12px;
+}
 button{
- border:0;cursor:pointer;font-family:Orbitron,sans-serif;font-weight:900;
- letter-spacing:1px;border-radius:10px;padding:15px 22px;
- color:white;background:linear-gradient(100deg,#6500ff,#ff1744);
- box-shadow:0 0 15px #b000ff99,0 0 30px #ff174455;
+ border:0;cursor:pointer;
+ font-family:Orbitron,sans-serif;
+ font-weight:900;letter-spacing:1px;
+ border-radius:10px;padding:15px 22px;
+ color:#001b0c;
+ background:linear-gradient(100deg,#00b968,#a4ff00);
+ box-shadow:0 0 15px #00ff8877,0 0 30px #00ff8833;
 }
-.enter{margin-top:28px;font-size:15px;animation:buttonGlow 1.5s infinite alternate}
-@keyframes buttonGlow{to{box-shadow:0 0 30px var(--red),0 0 50px var(--purple)}}
-main{display:none;width:min(900px,92%);margin:auto;padding:22px 0 45px}
+.enter{
+ margin-top:28px;font-size:15px;
+ animation:glow 1.5s infinite alternate;
+}
+@keyframes glow{
+ to{box-shadow:0 0 30px var(--green),0 0 50px #a4ff00}
+}
+main{
+ display:none;width:min(900px,92%);
+ margin:auto;padding:22px 0 45px;
+}
 header{text-align:center;padding:22px 0}
-.top{display:flex;justify-content:space-between;gap:10px;font:10px Orbitron;letter-spacing:1px}
-.online{color:var(--green);text-shadow:0 0 10px var(--green)}
-h1{margin:12px 0;font:900 clamp(32px,8vw,58px) Orbitron;text-shadow:0 0 12px var(--purple),0 0 25px var(--red)}
-h1 span{color:var(--red)}
-.tag{color:#c9a6ff;letter-spacing:4px;font:12px Orbitron}
-
-/* SECOND LIVE SKULL */
-.hero-skull{
- font-size:75px;
- display:inline-block;
- filter:drop-shadow(0 0 18px var(--red));
- animation:skullLive 2.4s ease-in-out infinite;
+.top{
+ display:flex;justify-content:space-between;
+ gap:10px;font:10px Orbitron;letter-spacing:1px;
 }
-
+.online{
+ color:var(--green);
+ text-shadow:0 0 10px var(--green);
+}
+h1{
+ margin:12px 0;
+ font:900 clamp(32px,8vw,58px) Orbitron;
+ text-shadow:0 0 12px var(--green),0 0 25px #00ff8866;
+}
+h1 span{color:var(--green)}
+.tag{
+ color:#8affbd;letter-spacing:4px;
+ font:12px Orbitron;
+}
+.hero-skull{
+ font-size:75px;display:inline-block;
+ filter:drop-shadow(0 0 20px var(--green));
+ animation:live 2.5s ease-in-out infinite;
+}
 .panel{
  margin:18px 0;padding:22px;border-radius:16px;
- background:linear-gradient(145deg,#100817ee,#08040dee);
+ background:
+ linear-gradient(#07140d,#07140d) padding-box,
+ linear-gradient(120deg,var(--green),#124d30,var(--lime),var(--green)) border-box;
  border:1px solid transparent;
- background-image:linear-gradient(#0c0712,#0c0712),linear-gradient(120deg,var(--red),var(--purple),var(--blue),var(--red));
- background-origin:border-box;background-clip:padding-box,border-box;
- box-shadow:0 0 22px #a100ff25,inset 0 0 20px #ff174410;
+ box-shadow:0 0 22px #00ff8820,inset 0 0 20px #00ff880b;
 }
-h2{font:700 15px Orbitron;color:var(--green);letter-spacing:2px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.stat{text-align:center;background:#ffffff09;border:1px solid #ffffff18;border-radius:10px;padding:14px 5px}
-.stat b{display:block;color:var(--green);font:700 21px Orbitron;text-shadow:0 0 10px var(--green)}
-.stat small{color:#c9b8d3}
+h2{
+ font:700 15px Orbitron;
+ color:var(--green);letter-spacing:2px;
+}
+.stats{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:10px;
+}
+.stat{
+ text-align:center;background:#ffffff08;
+ border:1px solid #00ff8830;
+ border-radius:10px;padding:14px 5px;
+}
+.stat b{
+ display:block;color:var(--green);
+ font:700 21px Orbitron;
+ text-shadow:0 0 10px var(--green);
+}
+.stat small{color:#b2cdbd}
 label{display:block;margin:14px 0 7px}
 input{
- width:100%;padding:15px;background:#050208;color:white;
- border:1px solid var(--purple);border-radius:9px;font-size:17px;outline:none;
+ width:100%;padding:15px;
+ background:#020805;color:white;
+ border:1px solid #00a85a;
+ border-radius:9px;font-size:17px;outline:none;
 }
-input:focus{border-color:var(--green);box-shadow:0 0 15px #00ff9155}
+input:focus{
+ border-color:var(--green);
+ box-shadow:0 0 15px #00ff8855;
+}
 .action{width:100%;margin-top:14px}
 button:disabled{opacity:.5}
 .codebox{
- display:none;text-align:center;margin-top:20px;padding:20px;
- border:1px solid var(--green);border-radius:12px;
- background:#00ff910c;box-shadow:0 0 25px #00ff9144;
+ display:none;text-align:center;margin-top:20px;
+ padding:20px;border:1px solid var(--green);
+ border-radius:12px;background:#00ff910c;
+ box-shadow:0 0 25px #00ff9144;
 }
-.code{font:900 clamp(24px,7vw,36px) Orbitron;color:var(--green);letter-spacing:4px;margin:15px 0;overflow-wrap:anywhere}
-.info{text-align:center;color:#c4b5d0;line-height:1.8}
+.code{
+ font:900 clamp(24px,7vw,36px) Orbitron;
+ color:var(--green);letter-spacing:4px;
+ margin:15px 0;overflow-wrap:anywhere;
+}
+.info{text-align:center;color:#b4c9bb;line-height:1.8}
 .message{text-align:center;min-height:25px;margin-top:12px}
 .music{
  position:fixed;right:14px;bottom:14px;z-index:5;
- border:1px solid var(--purple);border-radius:30px;
- background:#10051c;padding:12px 16px;font-size:11px;
+ border:1px solid var(--green);
+ border-radius:30px;background:#06150d;
+ color:var(--green);padding:12px 16px;font-size:11px;
 }
-.footer{text-align:center;color:#887a91;font-size:12px;letter-spacing:2px;margin-top:30px}
+.footer{
+ text-align:center;color:#799b86;
+ font-size:12px;letter-spacing:2px;margin-top:30px;
+}
 a{color:var(--green);text-decoration:none}
 @media(max-width:560px){
  .stats{grid-template-columns:repeat(2,1fr)}
@@ -143,10 +194,10 @@ a{color:var(--green);text-decoration:none}
 
 <section class="intro" id="intro">
  <div class="intro-inner">
-  <div class="skull">💀</div>
-  <div class="brand">SUMAN <span>BOT</span></div>
-  <p class="sub">HORROR PHONK SYSTEM</p>
-  <p style="color:#bda7d0">THE DARK TERMINAL IS WAITING...</p>
+  <div class="skull">👑</div>
+  <div class="brand">DARK <span>AVI</span></div>
+  <p class="sub">NEON CYBER SYSTEM</p>
+  <p style="color:#9ab8a5">WELCOME TO DARK AVI TERMINAL</p>
   <button class="enter" id="enterBtn">⚡ ENTER SYSTEM »»</button>
  </div>
 </section>
@@ -156,14 +207,14 @@ a{color:var(--green);text-decoration:none}
 
 <main id="app">
  <div class="top">
-  <span>☠ SUMAN CYBER SYSTEM</span>
+  <span>◈ DARK AVI CYBER SYSTEM</span>
   <span class="online" id="serverStatus">CONNECTING...</span>
  </div>
 
  <header>
-  <div class="hero-skull">💀</div>
-  <h1>SUMAN <span>BOT</span></h1>
-  <div class="tag">HORROR PHONK TERMINAL</div>
+  <div class="hero-skull">👑</div>
+  <h1>DARK <span>AVI</span></h1>
+  <div class="tag">BLACK NEON TERMINAL</div>
  </header>
 
  <section class="panel">
@@ -179,6 +230,7 @@ a{color:var(--green);text-decoration:none}
  <section class="panel">
   <h2>◈ WHATSAPP PAIRING</h2>
   <p class="info">Enter your own WhatsApp number with country code.</p>
+
   <form id="pairForm">
    <label for="number">WHATSAPP NUMBER</label>
    <input id="number" type="tel" inputmode="numeric"
@@ -192,24 +244,25 @@ a{color:var(--green);text-decoration:none}
    <div id="countdown">Expires in 03:00</div>
    <button class="action" id="copyButton" type="button">COPY CODE</button>
   </div>
+
   <div class="message" id="message" role="status"></div>
  </section>
 
  <section class="panel info">
   <h2>◈ SYSTEM OWNER</h2>
-  <p>OWNER: <b style="color:#ff1744" id="ownerName">SUMAN</b></p>
+  <p>OWNER: <b style="color:#00ff88" id="ownerName">DARK AVI</b></p>
   <p><a id="channelLink" href="#" target="_blank" rel="noopener">JOIN WHATSAPP CHANNEL ↗</a></p>
  </section>
 
- <div class="footer">POWERED BY SUMAN • HORROR MODE</div>
+ <div class="footer">POWERED BY DARK AVI • NEON CYBER MODE</div>
 </main>
 
 <script>
 const CONFIG = {
- brandName: "SUMAN BOT",
+ brandName: "DARK AVI",
  bannerImageUrl: "https://i.postimg.cc/c43HmKzL/c6eacaadc85d23c3895010af7564fe42.jpg",
  ownerNumber: "919242037146",
- ownerName: "SUMAN",
+ ownerName: "DARK AVI",
  channelLink: "https://whatsapp.com/channel/0029Vb8s0RrAYlUHzebZuf20",
  backendUrl: "https://web-production-6fbce57e.up.railway.app/",
  musicUrl: "https://files.catbox.moe/ohf65r.mp3"
@@ -263,7 +316,7 @@ audio.addEventListener("error",()=>{
  $("musicBtn").textContent="♫ MUSIC ERROR";
 });
 
-function msg(text,color="#ffb8d0"){
+function msg(text,color="#b4c9bb"){
  $("message").textContent=text;
  $("message").style.color=color;
 }
@@ -319,7 +372,7 @@ $("pairForm").addEventListener("submit",async e=>{
  const number=$("number").value.replace(/\D/g,"");
 
  if(number.length<10 || number.length>15){
-  msg("Enter a valid number with country code.","#ff1744");
+  msg("Enter a valid number with country code.","#ff4444");
   return;
  }
 
@@ -356,7 +409,7 @@ $("pairForm").addEventListener("submit",async e=>{
   startTimer();
   loadStats();
  }catch(err){
-  msg(err.message || "Connection failed.","#ff1744");
+  msg(err.message || "Connection failed.","#ff4444");
  }finally{
   $("pairButton").disabled=false;
   $("pairButton").textContent="⚡ GENERATE PAIRING CODE";
@@ -368,14 +421,14 @@ $("copyButton").addEventListener("click",async()=>{
   await navigator.clipboard.writeText($("pairCode").textContent);
   msg("Pairing code copied!","#00ff91");
  }catch{
-  msg("Copy failed. Copy the code manually.","#ff1744");
+  msg("Copy failed. Copy the code manually.","#ff4444");
  }
 });
 
-// Matrix animation
+// MATRIX GREEN CYBER RAIN
 const canvas=$("matrix");
 const ctx=canvas.getContext("2d");
-const chars="01SUMANBOT☠";
+const chars="01DARKAVI";
 const font=15;
 let drops=[];
 
@@ -384,20 +437,25 @@ function resize(){
  canvas.height=innerHeight;
  drops=Array(Math.ceil(canvas.width/font)).fill(1);
 }
+
 function draw(){
- ctx.fillStyle="rgba(5,0,8,.12)";
+ ctx.fillStyle="rgba(2,8,5,.12)";
  ctx.fillRect(0,0,canvas.width,canvas.height);
  ctx.font=font+"px monospace";
+
  for(let i=0;i<drops.length;i++){
   const ch=chars[Math.floor(Math.random()*chars.length)];
-  const hue=[120,285,350][Math.floor(Math.random()*3)];
-  ctx.fillStyle=`hsl(${hue},100%,60%)`;
+  ctx.fillStyle=Math.random()>.97?"#c4ff00":"#00ff88";
   ctx.fillText(ch,i*font,drops[i]*font);
-  if(drops[i]*font>canvas.height && Math.random()>.975)drops[i]=0;
+
+  if(drops[i]*font>canvas.height && Math.random()>.975){
+   drops[i]=0;
+  }
   drops[i]++;
  }
  requestAnimationFrame(draw);
 }
+
 addEventListener("resize",resize);
 resize();
 draw();
